@@ -1,0 +1,273 @@
+==================== TOP
+#395 [LoadImage] mode=0 title='Load First Frame'
+    wv: ["neon_cyborg_portrait.png", "image"]
+    out 0:IMAGE -> [764]
+    out 1:MASK -> None
+#75 [SaveVideo] mode=0 title=''
+    wv: ["video/LTX-2.5_i2v", "auto", "auto"]
+    in  video <- #398.0 (VIDEO)
+    out 0:video -> None
+#398 [6e397a2b-68f7-48f6-8930-f3a5491a163c] mode=0 title=''
+    wv: ["Use the provided start image as the first frame. The cybernetic figure slowly turns his head to the right, his glowing blue eyes scanning the horizon, mechanical joints in his neck whirring faintly. The camera follows his gaze, panning across the rooftop to reveal the city beyond: a river of light
+    in  input <- #395.0 (IMAGE)
+    in  value_3 <- #403.0 (INT)
+    in  value_4 <- #403.1 (INT)
+    out 0:VIDEO -> [759]
+#399 [MarkdownNote] mode=0 title='Note: About LTX-2.5'
+    wv: ["# LTX-2.5\n\nLTX-2.5 is Lightricks' open video generation model : fast, local-first, and built for production. Run it locally, fine-tune it for your own use case, or integrate it into your pipeline.\n\n**Key highlights:**\n\n- **Pixel Diffusion** : keyframes-first generation that builds every scen
+#401 [MarkdownNote] mode=0 title='Note: Model Links'
+    wv: ["Guide: [Subgraph](https://docs.comfy.org/interface/features/subgraph)\n\n## Model Links\n\n- [Hugging Face:Comfy-Org/gemma-4](https://huggingface.co/Comfy-Org/gemma-4)\n- [ModelScope:Comfy-Org/gemma-4](https://modelscope.cn/models/Comfy-Org/gemma-4)\n\n**Input Asset** \n\n- [neon_cyborg_portrait.p
+#402 [MarkdownNote] mode=0 title='Note: Size Settings Reference'
+    wv: ["| megapixels | Aspect | Output (multiple=32) |\n|---|---|---|\n| 0.2 | 16:9 | 608 x 352 |\n| 0.3 | 16:9 | 736 x 416 |\n| 0.4 | 16:9 | 864 x 480 |\n| 0.5 | 16:9 | 960 x 544 |\n| 0.6 | 16:9 | 1056 x 608 |\n| 0.7 | 16:9 | 1152 x 640 |\n| 0.8 | 16:9 | 1216 x 672 |\n| 0.9 | 16:9 | 1280 x 736 |\n| 1.0 |
+#403 [ResolutionSelector] mode=0 title=''
+    wv: ["16:9 (Widescreen)", 0.9, 32]
+    out 0:width -> [783]
+    out 1:height -> [784]
+#404 [MarkdownNote] mode=0 title='Note: Model Links'
+    wv: ["Before you download all the models, please make sure you have granted access to [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) first."]
+extra. frontendVersion 1.48.7
+extra. workflowRendererVersion Vue-corrected
+extra. prompt {'1': {'inputs': {'ckpt_name': 'ltx-av-step-1751000_vocoder_24K.safetensors'}, 'class_type': 'CheckpointLoaderSimple', '_meta': {'title': 'Load Checkpoint'}}, '2': {'inputs': {'gemma_path': 'gemma-3-1
+extra. comfy_fork_version feature/av_inference@a6994ed1
+extra. VHS_latentpreview False
+extra. VHS_latentpreviewrate 0
+extra. VHS_MetadataImage True
+extra. VHS_KeepIntermediate True
+extra. ue_links []
+extra. ds {'scale': 0.5372579276232843, 'offset': [-997.9255316404019, -5946.687550493496]}
+#### SUBGRAPH inputs: [('input', 'IMAGE,MASK', [763]), ('value', 'STRING', [765]), ('value_1', 'BOOLEAN', [766]), ('value_2', 'INT', [767]), ('value_3', 'INT', [768]), ('value_4', 'INT', [769]), ('noise_seed', 'INT', [770]), ('value_5', 'INT', [776]), ('unet_name', 'COMBO', [777]), ('vae_name', 'COMBO', [778]), ('vae_name_1', 'COMBO', [779]), ('clip_name', 'COMBO', [780]), ('model_name', 'COMBO', [781]), ('clip_name_1', 'COMBO', [782])]
+#### SUBGRAPH outputs: [('VIDEO', 'VIDEO', [714])]
+==================== Image to Video (LTX-2.5)
+#393 [CLIPLoader] mode=0 title=''
+    wv: ["gemma4_e2b_it_int8_convrot.safetensors", "ltxv", "default"]
+    in  clip_name <- #-10.13 (COMBO)
+    out 0:CLIP -> [749]
+#380 [TextGenerateLTX2Prompt] mode=0 title=''
+    wv: ["", 600, "on", 0.7, 64, 0.95, 0.05, 1.15, 0, 0, false, true]
+    in  clip <- #393.0 (CLIP)
+    in  image <- #350.0 (IMAGE)
+    in  prompt <- #376.0 (STRING)
+    out 0:generated_text -> [724]
+#383 [PrimitiveBoolean] mode=0 title='Boolean (Enable Prompt Enhance)'
+    wv: [true]
+    in  value <- #-10.2 (BOOLEAN)
+    out 0:BOOLEAN -> [722]
+#364 [CLIPTextEncode] mode=0 title=''
+    wv: [""]
+    in  clip <- #387.0 (CLIP)
+    in  text <- #382.0 (STRING)
+    out 0:CONDITIONING -> [696]
+#376 [PrimitiveStringMultiline] mode=0 title='Prompt'
+    wv: ["Egyptian royal in blue-and-gold headdress and high collar, white dress with golden embroidery and armbands, desert, robot soldiers in formation left and right. She walks steadily forward, head held level and gaze fixed ahead—no dipping or lowering of the head. The camera performs a single, smooth 
+    in  value <- #-10.1 (STRING)
+    out 0:STRING -> [720, 723]
+#382 [ComfySwitchNode] mode=0 title=''
+    wv: [false]
+    in  on_false <- #376.0 (STRING)
+    in  on_true <- #380.0 (STRING)
+    in  switch <- #383.0 (BOOLEAN)
+    out 0:output -> [721, 725]
+#384 [UNETLoader] mode=0 title=''
+    wv: ["ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors", "default"]
+    in  unet_name <- #-10.8 (COMBO)
+    out 0:MODEL -> [771, 772]
+#381 [PreviewAny] mode=0 title=''
+    wv: []
+    in  source <- #382.0 (STRING)
+    out 0:STRING -> []
+#362 [PrimitiveInt] mode=0 title='Duration'
+    wv: [5, "fixed"]
+    in  value <- #-10.3 (INT)
+    out 0:INT -> [715]
+#363 [PrimitiveBoolean] mode=0 title='Switch to Text to Video?'
+    wv: [false]
+    out 0:BOOLEAN -> [683, 693]
+#365 [LTXVConditioning] mode=0 title=''
+    wv: [24]
+    in  positive <- #364.0 (CONDITIONING)
+    in  negative <- #373.0 (CONDITIONING)
+    in  frame_rate <- #359.0 (FLOAT)
+    out 0:positive -> [735, 755]
+    out 1:negative -> [736, 756]
+#385 [VAELoader] mode=0 title=''
+    wv: ["ltx-2.5-video-vae-bf16.safetensors"]
+    in  vae_name <- #-10.9 (COMBO)
+    out 0:VAE -> [727, 773, 774, 775]
+#386 [VAELoader] mode=0 title=''
+    wv: ["ltx-2.5-audio-vae-bf16.safetensors"]
+    in  vae_name <- #-10.10 (COMBO)
+    out 0:VAE -> [729, 730]
+#372 [PrimitiveInt] mode=0 title='Width'
+    wv: [1280, "fixed"]
+    in  value <- #-10.4 (INT)
+    out 0:INT -> [687]
+#373 [CLIPTextEncode] mode=0 title=''
+    wv: ["pc game, console game, video game, cartoon, childish, ugly"]
+    in  clip <- #387.0 (CLIP)
+    out 0:CONDITIONING -> [697]
+#387 [CLIPLoader] mode=0 title=''
+    wv: ["gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors", "ltxv", "default"]
+    in  clip_name <- #-10.11 (COMBO)
+    out 0:CLIP -> [731, 732]
+#360 [PrimitiveInt] mode=0 title='Height'
+    wv: [720, "fixed"]
+    in  value <- #-10.5 (INT)
+    out 0:INT -> [688]
+#352 [KSamplerSelect] mode=0 title=''
+    wv: ["euler_ancestral"]
+    out 0:SAMPLER -> [671]
+#339 [RandomNoise] mode=0 title=''
+    wv: [900359092894726, "randomize"]
+    in  noise_seed <- #-10.6 (INT)
+    out 0:NOISE -> [670]
+#397 [ManualSigmas] mode=0 title=''
+    wv: ["1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"]
+    out 0:SIGMAS -> [754]
+#361 [PrimitiveInt] mode=0 title='Frame Rate'
+    wv: [24, "fixed"]
+    in  value <- #-10.7 (INT)
+    out 0:INT -> [695, 716]
+#371 [LatentUpscaleModelLoader] mode=0 title=''
+    wv: ["ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"]
+    in  model_name <- #-10.12 (COMBO)
+    out 0:LATENT_UPSCALE_MODEL -> [678]
+#388 [LTXVDualCFGGuider] mode=0 title=''
+    wv: [1, 1]
+    in  model <- #384.0 (MODEL)
+    in  positive <- #365.0 (CONDITIONING)
+    in  negative <- #365.1 (CONDITIONING)
+    out 0:GUIDER -> [733]
+#344 [SamplerCustomAdvanced] mode=0 title=''
+    wv: []
+    in  noise <- #339.0 (NOISE)
+    in  guider <- #388.0 (GUIDER)
+    in  sampler <- #352.0 (SAMPLER)
+    in  sigmas <- #397.0 (SIGMAS)
+    in  latent_image <- #377.0 (LATENT)
+    out 0:output -> [702]
+    out 1:denoised_output -> []
+#357 [LTXVImgToVideoInplace] mode=0 title=''
+    wv: [0.7, false]
+    in  vae <- #385.0 (VAE)
+    in  image <- #350.0 (IMAGE)
+    in  latent <- #356.0 (LATENT)
+    in  bypass <- #363.0 (BOOLEAN)
+    out 0:latent -> [699]
+#366 [LTXVEmptyLatentAudio] mode=0 title=''
+    wv: [97, 25, 1]
+    in  audio_vae <- #386.0 (VAE)
+    in  frames_number <- #378.1 (INT)
+    in  frame_rate <- #359.1 (INT)
+    out 0:Latent -> [700]
+#367 [LTXVSeparateAVLatent] mode=0 title=''
+    wv: []
+    in  av_latent <- #344.0 (LATENT)
+    out 0:video_latent -> [677]
+    out 1:audio_latent -> [666]
+#377 [LTXVConcatAVLatent] mode=0 title=''
+    wv: []
+    in  video_latent <- #357.0 (LATENT)
+    in  audio_latent <- #366.0 (LATENT)
+    out 0:latent -> [672]
+#351 [ResizeImageMaskNode] mode=0 title=''
+    wv: ["scale longer dimension", 1536, "lanczos"]
+    in  input <- #-10.0 (IMAGE,MASK)
+    out 0:resized -> [752]
+#353 [ComfyMathExpression] mode=0 title=''
+    wv: ["a/2"]
+    in  values.a <- #372.0 (INT)
+    out 0:FLOAT -> []
+    out 1:INT -> [689]
+    out 2:BOOL -> []
+#355 [ComfyMathExpression] mode=0 title=''
+    wv: ["a/2"]
+    in  values.a <- #360.0 (INT)
+    out 0:FLOAT -> []
+    out 1:INT -> [690]
+    out 2:BOOL -> []
+#350 [LTXVPreprocess] mode=0 title=''
+    wv: [18]
+    in  image <- #351.0 (IMAGE)
+    out 0:output_image -> [681, 691, 757]
+#356 [EmptyLTXVLatentVideo] mode=0 title=''
+    wv: [768, 512, 97, 1]
+    in  width <- #353.1 (INT)
+    in  height <- #355.1 (INT)
+    in  length <- #378.1 (INT)
+    out 0:LATENT -> [692]
+#348 [LTXVLatentUpsampler] mode=0 title=''
+    wv: []
+    in  samples <- #367.0 (LATENT)
+    in  upscale_model <- #371.0 (LATENT_UPSCALE_MODEL)
+    in  vae <- #385.0 (VAE)
+    out 0:LATENT -> [682]
+#349 [LTXVImgToVideoInplace] mode=0 title=''
+    wv: [1, false]
+    in  vae <- #385.0 (VAE)
+    in  image <- #350.0 (IMAGE)
+    in  latent <- #348.0 (LATENT)
+    in  bypass <- #363.0 (BOOLEAN)
+    out 0:latent -> [665]
+#359 [ComfyMathExpression] mode=0 title='Math Expression (fps)'
+    wv: ["a"]
+    in  values.a <- #361.0 (INT)
+    out 0:FLOAT -> [698, 713]
+    out 1:INT -> [701]
+    out 2:BOOL -> []
+#378 [ComfyMathExpression] mode=0 title='Math Expression (length)'
+    wv: ["a * b + 1"]
+    in  values.a <- #362.0 (INT)
+    in  values.b <- #361.0 (INT)
+    out 0:FLOAT -> []
+    out 1:INT -> [717, 718]
+    out 2:BOOL -> []
+#338 [RandomNoise] mode=0 title=''
+    wv: [42, "fixed"]
+    out 0:NOISE -> [703]
+#340 [LTXVConcatAVLatent] mode=0 title=''
+    wv: []
+    in  video_latent <- #349.0 (LATENT)
+    in  audio_latent <- #367.1 (LATENT)
+    out 0:latent -> [707]
+#396 [ManualSigmas] mode=0 title=''
+    wv: ["0.85, 0.7250, 0.4219, 0.0"]
+    out 0:SIGMAS -> [751]
+#391 [LTXVDualCFGGuider] mode=0 title=''
+    wv: [1, 1]
+    in  model <- #384.0 (MODEL)
+    in  positive <- #365.0 (CONDITIONING)
+    in  negative <- #365.1 (CONDITIONING)
+    out 0:GUIDER -> [744]
+#341 [KSamplerSelect] mode=0 title=''
+    wv: ["euler_ancestral"]
+    out 0:SAMPLER -> [705]
+#368 [SamplerCustomAdvanced] mode=0 title=''
+    wv: []
+    in  noise <- #338.0 (NOISE)
+    in  guider <- #391.0 (GUIDER)
+    in  sampler <- #341.0 (SAMPLER)
+    in  sigmas <- #396.0 (SIGMAS)
+    in  latent_image <- #340.0 (LATENT)
+    out 0:output -> [708]
+    out 1:denoised_output -> []
+#369 [LTXVSeparateAVLatent] mode=0 title=''
+    wv: []
+    in  av_latent <- #368.0 (LATENT)
+    out 0:video_latent -> [709]
+    out 1:audio_latent -> [694]
+#374 [VAEDecodeTiled] mode=0 title=''
+    wv: [512, 64, 64, 16]
+    in  samples <- #369.0 (LATENT)
+    in  vae <- #385.0 (VAE)
+    out 0:IMAGE -> [711]
+#358 [LTXVAudioVAEDecode] mode=0 title=''
+    wv: []
+    in  samples <- #369.1 (LATENT)
+    in  audio_vae <- #386.0 (VAE)
+    out 0:Audio -> [712]
+#370 [CreateVideo] mode=0 title=''
+    wv: [24, 8]
+    in  images <- #374.0 (IMAGE)
+    in  audio <- #358.0 (AUDIO)
+    in  fps <- #359.0 (FLOAT)
+    out 0:VIDEO -> [714]

@@ -1,0 +1,377 @@
+Text zu Video
+Bild zu Video
+Erstes & letztes Bild
+Text zu Bild
+Bild zu Bild
+Beschreibe die Szene – das Modell erzeugt Bild und Ton.
+Wähle ein Startbild und beschreibe, was passieren soll.
+Wähle ein erstes und ein letztes Bild – dazwischen entsteht die Bewegung.
+Gib Referenzbilder, -videos oder -audio an, die im Clip vorkommen sollen.
+Video
+Bild
+Modelle
+Einstellungen
+Modelle konnten nicht geladen werden:
+ComfyUI ist bereit.
+prüfe …
+ComfyUI läuft
+ComfyUI-Fehler
+ComfyUI aus
+Filmwerk
+Schließen
+Modell wählen
+Modell
+Ein Klick wechselt das Modell. Nicht geladene Modelle zeigen, was fehlt.
+Setup nötig
+Ausgewählt
+Modelle verwalten
+Keine Presets gefunden.
+Prompt
+Nachmachen
+Lädt den Beispiel-Prompt ins Video-Studio. Bildformat, Auflösung und Länge bleiben wie eingestellt.
+Beschreibe das Bild – das Modell malt es in wenigen Schritten.
+Ein Ausgangsbild vorgeben und mit einem Prompt verändern.
+Bereiche im Bild mit dem Pinsel markieren und neu malen lassen.
+Ein Bild 1,5-fach vergrößern und Details nachschärfen.
+Dieses Bildmodell gibt es nicht mehr.
+Einstellungen übernommen.
+Bitte eine Bilddatei (PNG, JPG, WEBP) wählen.
+Bilder
+ComfyUI ist nicht verbunden.
+Kein Bildmodell ausgewählt.
+Dieses Modell kann diesen Modus nicht.
+Bitte einen Prompt eingeben.
+Bitte ein Bild wählen oder ablegen.
+Bitte den Bereich bemalen, der neu gemalt werden soll.
+Variationen werden erzeugt – gleicher Prompt, neuer Zufalls-Seed.
+Die Maske konnte nicht erstellt werden.
+Bild hier ablegen
+Bild erstellen
+Bildmodell wählen
+Text→Bild
+Bild→Bild
+Pinsel
+Pinselgröße
+Radieren
+Leeren
+Beschreibe das Bild, das du sehen willst
+Auflösung
+Pixel pro Bild
+Erweiterte Einstellungen
+Seed
+-1 = zufällig
+Zufälliger Seed
+Schritte
+Negativ-Prompt
+was nicht im Bild sein soll
+LoRA
+LoRA hinzufügen …
+Keine LoRA verfügbar
+Bild generieren
+Meine Bilder
+Abbrechen
+Galerie
+Für dieses Modell ist kein Custom-Node-Paket hinterlegt.
+Deine Bilder erscheinen hier
+Das Bildmodell ist noch nicht heruntergeladen.
+Prompt schreiben, Format wählen, generieren.
+Modell herunterladen
+Ideen ausprobieren
+Ein roter Fuchskopf aus Papier, Studio-Licht, minimalistisch
+Neonregen über einer Tokioter Gasse, Filmfoto, 35 mm
+Aktuelles Bild
+Als Startbild für Video
+Als Referenz
+Variationen
+Speichern
+In ComfyUI öffnen
+Läuft …
+In der Warteschlange
+Fehler
+Noch kein Bild. Generiere links dein erstes Bild.
+Wartet in der Warteschlange …
+Modell wird geladen …
+Wartet in der Warteschlange
+Schritt
+von
+Schritt läuft
+· Seed
+Live-Vorschau aus ComfyUI
+Custom Nodes installieren
+Zu den Modellen
+Abgebrochen
+Kein Bild zurückgeliefert
+Groß ansehen
+Schließen (Esc)
+Vergrößern
+Vorheriges Bild (←)
+Nächstes Bild (→)
+Maske bemalen
+Weiß markiert, was neu gemalt wird.
+Bild wählen oder ablegen
+Spektakuläre Momente, die man sonst nur mit großem Budget dreht.
+Wie eine echte Kamera – vom langsamen Push-in bis zur Drohnenfahrt.
+Looks, die deinem Clip sofort eine Richtung geben.
+Alles läuft lokal auf deinem Rechner.
+Deine letzten Ergebnisse – klick für Details.
+Dein erster Clip wartet.
+Wähle ein Preset oder beschreibe eine Szene – das Ergebnis erscheint hier.
+Jetzt erstellen
+Jeder Clip ist ein Beispiel – anklicken und nachmachen.
+Lokale KI-Video- und Bildwerkstatt
+Ideen, die sich
+bewegen.
+Beschreibe eine Szene, wähle ein Modell – Filmwerk erzeugt Videos und Bilder direkt auf deinem Rechner. Ohne Abo, ohne Upload.
+Alle Presets
+Clip ansehen
+Erstellen
+Details
+s
+Zur Galerie
+Datei öffnen
+Clip aus der Galerie gelöscht.
+Alle fertigen Clips mit ihren vollständigen Einstellungen. Bewege den Mauszeiger über eine Kachel, um sie abzuspielen.
+Fertig
+Noch keine Clips
+Generiere deinen ersten Clip – er erscheint hier automatisch mit allen Einstellungen.
+Wähle einen anderen Filter.
+Zum Video-Bildschirm
+Negativ
+Dauer
+s ·
+Bilder ·
+fps
+LoRAs
+Preset
+Erstellt
+Rechenzeit
+Status
+Tipp:
+Einstellungen übernehmen
+Als Startbild fürs Video
+In Bildanzeige öffnen
+Letztes Bild als Startbild
+Mit Player öffnen
+Löschen
+Clip löschen?
+Der Eintrag und die Kopie in der Galerie werden gelöscht
+. Die Originaldatei im ComfyUI-Ausgabeordner bleibt bestehen.
+Jedes Modell ist ein Recipe (JSON) mit Dateien, Varianten, Lizenz und Workflow. Vorhandene Modelldateien werden erkannt und nie doppelt heruntergeladen.
+Neu einlesen
+Noch keine Recipes geladen.
+Keine Modelle in diesem Filter.
+Downloads
+aktiv
+Abgeschlossene entfernen
+Prüfsumme (SHA-256) wird berechnet …
+Wartet …
+Pausiert bei
+% – wird fortgesetzt, nichts wird doppelt geladen.
+Fertig und geprüft →
+Datei war schon vorhanden (nicht erneut geladen) →
+Fortsetzen
+Bereit
+Zugriff muss beim Anbieter angefragt werden
+Gated
+Lizenzseite
+vorhanden
+Modi:
+Importierter Workflow
+Für die GGUF-Varianten fehlt das Custom-Node-Paket
+in ComfyUI.
+Empfohlen für deine Grafikkarte
+Zu groß für diesen PC (
+GB VRAM)
+bereit
+teilweise vorhanden
+Dateien fehlen
+· braucht ab
+GB VRAM,
+GB RAM
+Fehlender Knoten:
+Fehlende Dateien:
+wird geprüft
+Verwenden
+Knoten installieren
+Empfohlene Variante komplett laden (
+Workflow gelöscht.
+Workflow löschen
+Dieses Recipe verwendet keine eigenen Dateien (importierter Workflow).
+Vorhandene Datei hat eine andere Größe als erwartet – sie wird nicht angerührt. Bitte prüfen:
+LoRA / Modell
+Bitte das Basismodell wählen (oder „Kein Basismodell“).
+Bitte einen Hugging-Face- oder Civitai-Link einfügen.
+Der Download ist vorbereitet – bitte bestätige das Basismodell.
+Bitte das Basismodell wählen.
+Eigene Modelle & LoRAs
+LoRAs werden in den LoRA-Ordner kopiert bzw. geladen und unter „Erweitert“ im Video-Bildschirm gestapelt.
+Lokale Datei importieren
+Kopf der Datei (.safetensors / .gguf) wird gelesen: Architektur, Rang und Hinweise auf das Basismodell.
+Datei wählen & prüfen …
+Link importieren (Hugging Face / Civitai)
+Direktlink auf eine .safetensors-Datei oder Civitai-Modell-Link. Downloads werden fortgesetzt und per SHA-256 geprüft.
+Prüfen
+Prüfergebnis:
+Format
+Tensoren
+Architektur
+Rang
+Erkennung
+Gefunden:
+SHA-256
+Basismodell
+Anzeigename
+– bitte bestätigen
+Bitte wählen …
+Kein Basismodell (nur speichern)
+Importieren
+Basismodell bestätigen & laden
+Verwerfen
+Noch keine eigenen LoRAs importiert.
+Kein Basismodell
+Aus Liste entfernen (Datei bleibt im LoRA-Ordner)
+Registrierung entfernt – die Datei bleibt erhalten.
+Bitte eine Workflow-JSON-Datei wählen oder einfügen.
+Bitte einen Namen für den Workflow angeben.
+Eigenen Workflow importieren
+Nimm einen Workflow im
+API-Format
+(ComfyUI: „Export (API)“) als neues Modell auf. Prompt, Seed, Größe, Frames und Schritte werden automatisch gebunden.
+JSON-Datei wählen …
+Name des Modells
+“ ist jetzt als Modell verfügbar
+Gebundene Steuerungen
+keine erkannt
+Es wurden keine Steuerungen erkannt (z. B. weil Prompt/Seed über Links statt fester Werte angebunden sind). Der Workflow läuft mit seinen festen Werten.
+Diese Knotentypen kennt dein ComfyUI nicht:
+. Installiere die passenden Custom Nodes, bevor du generierst.
+Warteschlange
+Aufträge laufen nacheinander auf deiner Grafikkarte. Der Fortschritt kommt direkt aus ComfyUI.
+Die Warteschlange ist leer
+Starte auf dem Video-Bildschirm einen Auftrag – hier siehst du Fortschritt, Stufe und Abbruch.
+Clip generieren
+Aktiv
+Verlauf
+Noch keine abgeschlossenen Aufträge.
+Übernehmen
+ComfyUI wurde installiert. Du kannst die Engine jetzt starten.
+Lade Systeminformationen …
+ComfyUI-Ordner wählen (enthält main.py)
+Download-Ordner wählen
+Modellordner wählen (enthält diffusion_models, loras, …)
+Zielordner für die neue ComfyUI-Installation wählen (leer oder neu)
+Hardware, ComfyUI-Engine, Ordner und Zugangsdaten. Alles bleibt auf diesem Computer.
+Willkommen bei Filmwerk
+Filmwerk nutzt ComfyUI als Engine. Verbinde eine vorhandene Installation oder installiere eine neue – die vorhandenen Modelle werden danach automatisch erkannt.
+Hardware erkannt
+Grafikkarte
+nicht erkannt
+Arbeitsspeicher
+GB
+Prozessor
+System
+Datenträger
+GB frei von
+ComfyUI verbinden
+Verbinden
+Anderen Ordner wählen …
+Oder neu installieren
+Lädt ComfyUI von GitHub, legt eine Python-Umgebung an und installiert PyTorch (CUDA 12.8). Braucht
+Git (fehlt!) und
+Python 3.10+
+(nicht gefunden)
+. Rechne mit 15–30 Minuten und ca. 7 GB.
+Neu installieren (Zielordner wählen) …
+Git wurde nicht gefunden – bitte Git für Windows installieren, um ComfyUI herunterzuladen.
+Später einrichten
+ComfyUI-Engine
+Läuft (von Filmwerk gestartet)
+Installationsordner
+nicht eingerichtet
+Port
+Adresse
+http://127.0.0.1:
+Starten
+Stoppen
+Status prüfen
+Andere Installation verbinden …
+Autostart:
+Installationsprotokoll / Engine-Protokoll
+Engine-Protokoll laden
+Installation läuft … Zielordner:
+. Fortschritt erscheint im Protokoll.
+Hardware
+Videospeicher
+Git
+Python
+nicht gefunden
+GB frei
+Ordner
+Downloads landen in
+Download-Ordner ändern …
+Dateien werden nach
+&lt;Ordner&gt;/&lt;Unterordner&gt;/&lt;Dateiname&gt;
+geladen (z. B.
+diffusion_models/
+). Vorhandene Dateien in den Modellordnern werden nie verschoben, überschrieben oder gelöscht.
+Modellordner (durchsucht)
+Modellordner hinzufügen …
+Zugangsdaten
+Für gated Modelle (z. B. LTX 2.5). Wird im Windows-Anmeldeinformationsmanager gespeichert.
+Token auf huggingface.co erstellen
+Civitai API-Schlüssel
+Für Downloads von Civitai (LoRAs). Ebenfalls im Anmeldeinformationsmanager gespeichert.
+Schlüssel auf civitai.com holen
+App-Daten
+Medien
+nicht hinterlegt
+Browser konnte nicht geöffnet werden:
+Im Browser öffnen
+Neuer Token (leer lassen = unverändert)
+hf_… oder Token einfügen
+Entfernen
+Bild als Startframe übernommen.
+Kein Video-Modell mit Bild-zu-Video verfügbar.
+Bild als Referenz übernommen.
+Kein Video-Modell mit Referenz-Modus verfügbar.
+Dieses Modell gibt es nicht mehr.
+Nur Bild-, Video- oder Audiodateien können als Referenz verwendet werden.
+Bitte eine Bilddatei (PNG, JPG, WEBP) ablegen.
+Videos
+Wähle mindestens zwei Modelle für den Vergleich.
+Vergleich gestartet – die Modelle laufen nacheinander.
+Video konnte nicht gelesen werden
+Dieses Modell kann im Moment kein Bild-zu-Video (Variante fehlt).
+Letztes Bild als Startbild übernommen.
+Letztes Bild konnte nicht übernommen werden:
+Datei hier ablegen
+Video erstellen
+Vergleich
+Beschreibe die Szene in natürlicher Sprache
+Sekunden
+Workflow im API-Format speichern und in ComfyUI öffnen
+Meine Generierungen
+Deine Generierungen erscheinen hier
+Modell wählen, Szene beschreiben, generieren.
+Eine neongelbe Vespa fährt nachts durch eine regnerische Großstadt, Spiegelungen im Asphalt
+Drohnenflug über verschneite Alpen bei Sonnenaufgang, goldene Lichtstrahlen
+Makro-Aufnahme: Ein Wassertropfen fällt in eine Tasse Kaffee, Zeitlupe
+Presets
+Antippen lädt Prompt, Modell und Einstellungen. Klick auf das Bild öffnet die Vorschau.
+Alle
+Aktuelles Ergebnis
+Der Vergleich zeigt dieselbe Szene in allen gewählten Modellen nebeneinander.
+Noch kein Clip. Generiere links deinen ersten Clip.
+Vergleichsmodus
+Links mindestens zwei Modelle wählen und generieren. Derselbe Prompt läuft nacheinander durch alle Modelle.
+noch nicht gestartet
+Vergleich beenden
+Kein Modell ausgewählt.
+Diese Variante kann den Modus nicht.
+Modell-Dateien fehlen noch.
+Bitte ein Startbild wählen.
+Bitte Start- und Endframe wählen.
+Bitte eine Referenz hinzufügen.
+Bilder · Seed
+Erneut ausführen
+Ton aus

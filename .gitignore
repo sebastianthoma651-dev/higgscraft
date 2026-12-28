@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+src-tauri/target/
+src-tauri/gen/
+engine/shots/
+engine/presets_raw/
+engine/src_before_i18n/
+*.log
+.DS_Store

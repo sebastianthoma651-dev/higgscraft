@@ -1,0 +1,12 @@
+{
+ "recipes": [
+  "ltx-2.5-distilled",
+  "minimax-h3",
+  "pika-h3-flex",
+  "z-image-turbo",
+  "flux2-klein",
+  "flux2-klein-base",
+  "krea-2-turbo",
+  "sdxl-base"
+ ]
+}

@@ -1,0 +1,586 @@
+[
+[
+"Verbundene ComfyUI-Instanz läuft bereits.",
+"comfy.rs"
+],
+[
+"Keine Python-Umgebung (.venv) in der ComfyUI-Installation gefunden.",
+"comfy.rs"
+],
+[
+"ComfyUI konnte nicht gestartet werden: {}",
+"comfy.rs"
+],
+[
+"ComfyUI läuft.",
+"comfy.rs"
+],
+[
+"ComfyUI ist nach 4 Minuten nicht bereit geworden.",
+"comfy.rs"
+],
+[
+"ComfyUI antwortet nicht …",
+"comfy.rs"
+],
+[
+"ComfyUI ist nicht erreichbar.",
+"comfy.rs"
+],
+[
+"ComfyUI nicht erreichbar: {}",
+"comfy.rs"
+],
+[
+"ComfyUI antwortet mit HTTP {}: {}",
+"comfy.rs"
+],
+[
+"Ungültige Antwort von ComfyUI: {}",
+"comfy.rs"
+],
+[
+"Bilddatei nicht lesbar: {}",
+"comfy.rs"
+],
+[
+"Datei konnte nicht geladen werden: {}",
+"comfy.rs"
+],
+[
+"Datei konnte nicht geladen werden (HTTP {})",
+"comfy.rs"
+],
+[
+"Entfernen aus der Warteschlange fehlgeschlagen (HTTP {})",
+"comfy.rs"
+],
+[
+"Metadaten/Name enthält „{}“",
+"custom.rs"
+],
+[
+"Keine eindeutigen Hinweise auf ein Basismodell gefunden.",
+"custom.rs"
+],
+[
+"Datei nicht lesbar: {}",
+"custom.rs"
+],
+[
+"Datei ist zu kurz für ein Safetensors-Format.",
+"custom.rs"
+],
+[
+"Das ist keine gültige Safetensors-Datei (Header-Länge unplausibel).",
+"custom.rs"
+],
+[
+"Header der Safetensors-Datei unvollständig.",
+"custom.rs"
+],
+[
+"Header der Safetensors-Datei ist kein gültiges JSON.",
+"custom.rs"
+],
+[
+"Ungültiger Safetensors-Header.",
+"custom.rs"
+],
+[
+"Die Datei enthält keine Tensoren – kein LoRA. ",
+"custom.rs"
+],
+[
+"GGUF-Array zu groß",
+"custom.rs"
+],
+[
+"Datei zu kurz.",
+"custom.rs"
+],
+[
+"Die Datei endet auf .gguf, hat aber keinen GGUF-Header.",
+"custom.rs"
+],
+[
+"Unbekanntes Dateiformat (weder Safetensors noch GGUF): {}",
+"custom.rs"
+],
+[
+"Unbekanntes Dateiformat. Unterstützt werden .safetensors und .gguf.",
+"custom.rs"
+],
+[
+"Ungültiger Dateipfad",
+"custom.rs"
+],
+[
+"Nur .safetensors- und .gguf-Dateien können importiert werden.",
+"custom.rs"
+],
+[
+"Datei nicht gefunden: {}",
+"custom.rs"
+],
+[
+"Im LoRA-Ordner liegt bereits eine Datei „{}“ mit anderer Größe. Sie wird nicht überschrieben – benenne deine Datei um und versuche es erneut.",
+"custom.rs"
+],
+[
+"Nicht genug Speicherplatz im LoRA-Ordner für eine Kopie der Datei.",
+"custom.rs"
+],
+[
+"Der Link muss auf eine .safetensors- oder .gguf-Datei zeigen (z. B. …/resolve/main/loras/mein-lora.safetensors).",
+"custom.rs"
+],
+[
+"Dateiname/Repo enthält Hinweise auf das Basismodell.",
+"custom.rs"
+],
+[
+"Civitai-Link nicht erkannt. Erwartet: https://civitai.com/models/<id>?modelVersionId=<id>",
+"custom.rs"
+],
+[
+"Civitai nicht erreichbar: {}",
+"custom.rs"
+],
+[
+"Dieses Civitai-Modell hat keine Versionen.",
+"custom.rs"
+],
+[
+"Civitai antwortet mit HTTP {}.",
+"custom.rs"
+],
+[
+"Diese Civitai-Version enthält keine Dateien.",
+"custom.rs"
+],
+[
+"Civitai liefert keine Download-URL.",
+"custom.rs"
+],
+[
+"Civitai nennt kein Basismodell.",
+"custom.rs"
+],
+[
+"Link nicht erkannt. Unterstützt werden Links zu huggingface.co (…/resolve/main/<datei>.safetensors) und civitai.com (…/models/<id>?modelVersionId=<id>).",
+"custom.rs"
+],
+[
+"Modell nicht gefunden",
+"downloads.rs"
+],
+[
+"Datei nicht im Rezept",
+"downloads.rs"
+],
+[
+"Variante nicht gefunden",
+"downloads.rs"
+],
+[
+"Diese Datei ist zugangsbeschränkt. Hinterlege in den Einstellungen einen Hugging-Face-Token und akzeptiere die Lizenz auf der Modellseite.",
+"downloads.rs"
+],
+[
+"Zugriff verweigert. Prüfe, ob du die Lizenz auf der Modellseite akzeptiert hast und der Token gültig ist.",
+"downloads.rs"
+],
+[
+"Server-Fehler HTTP {}",
+"downloads.rs"
+],
+[
+"Der Server unterstützt kein Fortsetzen von Downloads.",
+"downloads.rs"
+],
+[
+"Zieldatei nicht schreibbar: {}",
+"downloads.rs"
+],
+[
+"Zeitüberschreitung",
+"downloads.rs"
+],
+[
+"Zielordner nicht anlegbar: {}",
+"downloads.rs"
+],
+[
+"Am Zielort liegt bereits eine Datei „{}“ mit anderer Größe ({:.2} GB statt {:.2} GB). Sie wird nicht überschrieben und nicht gelöscht.",
+"downloads.rs"
+],
+[
+"Nicht genug Speicherplatz auf dem Ziellaufwerk: {:.1} GB frei, {:.1} GB werden benötigt. Wähle in den Einstellungen einen anderen Download-Ordner.",
+"downloads.rs"
+],
+[
+"Diese Datei ist zugangsbeschränkt (HTTP 403). Hinterlege in den Einstellungen einen Hugging-Face-Token und akzeptiere die Lizenz auf der Modellseite.",
+"downloads.rs"
+],
+[
+"Zugriff verweigert (HTTP 403). Prüfe, ob du die Lizenz auf der Modellseite akzeptiert hast und der Token gültig ist.",
+"downloads.rs"
+],
+[
+"Server antwortet mit HTTP {} für diese Datei.",
+"downloads.rs"
+],
+[
+"Server nicht erreichbar: {}",
+"downloads.rs"
+],
+[
+"Teildatei nicht lesbar: {}",
+"downloads.rs"
+],
+[
+"Prüfsumme stimmt nicht überein – die Datei ist beschädigt oder unvollständig (erwartet {}, erhalten {}). Der Download wurde verworfen; bitte erneut starten.",
+"downloads.rs"
+],
+[
+"Unvollständiger Download: {} von {} Bytes erhalten.",
+"downloads.rs"
+],
+[
+"Am Zielort ist inzwischen eine Datei mit gleichem Namen vorhanden. Sie wird nicht überschrieben.",
+"downloads.rs"
+],
+[
+"Datei konnte nicht an ihren Platz verschoben werden: {}",
+"downloads.rs"
+],
+[
+"Download fertig: {} ({} Bytes, Prüfsumme {})",
+"downloads.rs"
+],
+[
+"geprüft",
+"downloads.rs"
+],
+[
+"nicht verfügbar",
+"downloads.rs"
+],
+[
+"Das Modell braucht in dieser Einstellung mehr Speicher, als die Grafikkarte gerade bereitstellen kann.",
+"errors.rs"
+],
+[
+"Wähle eine kleinere Variante (z. B. GGUF Q4/Q3), eine niedrigere Auflösung (480p) oder eine kürzere Dauer. Schließe außerdem andere Programme, die die Grafikkarte belegen (Browser mit Video-Wiedergabe, Spiele).",
+"errors.rs"
+],
+[
+"ComfyUI kennt den Knotentyp „{}“ nicht. Meist fehlt ein Custom-Node-Paket.",
+"errors.rs"
+],
+[
+"Öffne „Modelle“ → beim Modell steht ein Button „Custom Nodes installieren“. Danach startet ComfyUI neu und der Auftrag kann wiederholt werden.",
+"errors.rs"
+],
+[
+"ComfyUI konnte eine benötigte Datei nicht finden: {}",
+"errors.rs"
+],
+[
+"Öffne „Modelle“. Die Modellkarte zeigt genau an, welche Datei fehlt – lade sie mit einem Klick herunter und starte den Auftrag erneut.",
+"errors.rs"
+],
+[
+"Grafikkarten-Fehler",
+"errors.rs"
+],
+[
+"Die Grafikkarte hat einen Fehler gemeldet: {}",
+"errors.rs"
+],
+[
+"Starte ComfyUI in den Einstellungen neu. Hilft das nicht, wähle eine kleinere Variante oder eine geringere Auflösung – manche Modelle sind sehr speicherhungrig.",
+"errors.rs"
+],
+[
+"Fehler bei der Generierung",
+"errors.rs"
+],
+[
+"Prüfe deine Eingaben (Prompt, Bild, Einstellungen) und versuche es erneut. Das vollständige Protokoll findest du eine Klick entfernt unter „Protokoll anzeigen“.",
+"errors.rs"
+],
+[
+"Knoten „{}“ braucht die Datei {}, die ComfyUI nicht finden kann.",
+"errors.rs"
+],
+[
+"Öffne „Modelle“: Dort steht bei der passenden Variante, welche Datei fehlt – lade sie herunter und starte den Auftrag erneut.",
+"errors.rs"
+],
+[
+"Eingabe passt nicht zum Workflow",
+"errors.rs"
+],
+[
+"Setze die Einstellung zurück oder wähle eine andere Option.",
+"errors.rs"
+],
+[
+"Prüfe die Einstellungen (Auflösung, Dauer, Prompt) und versuche es erneut.",
+"errors.rs"
+],
+[
+"ComfyUI kennt den Knotentyp „{}“ nicht.",
+"errors.rs"
+],
+[
+"Installiere das passende Custom-Node-Paket über die Schaltfläche „Custom Nodes installieren“ auf der Modellseite.",
+"errors.rs"
+],
+[
+"Ungültige Anfrage",
+"errors.rs"
+],
+[
+"ComfyUI hat den Auftrag abgelehnt",
+"errors.rs"
+],
+[
+"Prüfe deine Einstellungen und versuche es erneut.",
+"errors.rs"
+],
+[
+"Bitte einen Namen für den Workflow angeben.",
+"import.rs"
+],
+[
+"Kein gültiges JSON: {}",
+"import.rs"
+],
+[
+"Der Workflow muss ein JSON-Objekt im API-Format sein ({ \\\"1\\\": { \\\"class_type\\\": …, \\\"inputs\\\": { … } } }).",
+"import.rs"
+],
+[
+"Das ist ein Workflow im Oberflächen-Format von ComfyUI. Bitte in ComfyUI über „Export (API)“ exportieren.",
+"import.rs"
+],
+[
+"Der Workflow enthält keine Knoten.",
+"import.rs"
+],
+[
+"Knoten {} hat nicht das API-Format (class_type/inputs fehlen).",
+"import.rs"
+],
+[
+"Aus einem ComfyUI-Workflow im API-Format importiert. Prompt, Seed, Breite/Höhe, Frames und Schritte werden automatisch an die erkannten Knoten gebunden.",
+"import.rs"
+],
+[
+"Importierter Workflow – Dateien und Custom Nodes verwaltest du selbst.",
+"import.rs"
+],
+[
+"{} konnte nicht gestartet werden: {}",
+"install.rs"
+],
+[
+"Ordner nicht anlegbar: {}",
+"install.rs"
+],
+[
+"Installiere ComfyUI nach {}",
+"install.rs"
+],
+[
+"Der Ordner {} existiert bereits und enthält kein ComfyUI. Bitte einen leeren oder neuen Ordner wählen.",
+"install.rs"
+],
+[
+"ComfyUI-Quellcode bereits vorhanden – überspringe Klonen.",
+"install.rs"
+],
+[
+"ComfyUI-Abhängigkeiten installieren",
+"install.rs"
+],
+[
+"Fehler: {}",
+"install.rs"
+],
+[
+"Fehler",
+"install.rs"
+],
+[
+"{} ist bereits installiert.",
+"install.rs"
+],
+[
+"{} auf Commit {} festlegen",
+"install.rs"
+],
+[
+"{} Abhängigkeiten installieren",
+"install.rs"
+],
+[
+"{} wurde installiert. ComfyUI muss neu gestartet werden, damit der Knoten verfügbar ist.",
+"install.rs"
+],
+[
+"Modell {} nicht gefunden",
+"jobs.rs"
+],
+[
+"Für diese Variante fehlen noch Dateien: {}. Öffne „Modelle“ und lade sie herunter.",
+"jobs.rs"
+],
+[
+"ComfyUI läuft nicht. Starte die Engine in den Einstellungen oder warte einen Moment.",
+"jobs.rs"
+],
+[
+"Der Knoten „{}“ fehlt in ComfyUI. Installiere das Custom-Node-Paket auf der Modellseite.",
+"jobs.rs"
+],
+[
+"Wartet in der Warteschlange",
+"jobs.rs"
+],
+[
+"Ausgabedatei {} konnte nicht geholt werden: {}",
+"jobs.rs"
+],
+[
+"ComfyUI hat den Auftrag abgeschlossen, aber keine Datei zurückgeliefert.",
+"jobs.rs"
+],
+[
+"Öffne das Protokoll und prüfe, ob der Speichern-Knoten im Workflow vorhanden ist.",
+"jobs.rs"
+],
+[
+"Unbekannter Fehler",
+"jobs.rs"
+],
+[
+"Engine nicht erreichbar während Auftrag: {}",
+"jobs.rs"
+],
+[
+"Modell wird geladen …",
+"jobs.rs"
+],
+[
+"Auftrag nicht gefunden",
+"jobs.rs"
+],
+[
+"Dieser Auftrag ist bereits abgeschlossen.",
+"jobs.rs"
+],
+[
+"In {} liegt keine ComfyUI-Installation (main.py fehlt).",
+"lib.rs"
+],
+[
+"Ordner {} nicht anlegbar: {}",
+"lib.rs"
+],
+[
+"Bilddaten ungültig: {}",
+"lib.rs"
+],
+[
+"Die Quelldatei existiert nicht mehr.",
+"lib.rs"
+],
+[
+"Eine Installation läuft bereits.",
+"lib.rs"
+],
+[
+"Nur importierte Workflows können gelöscht werden.",
+"lib.rs"
+],
+[
+"Filmwerk konnte nicht gestartet werden",
+"lib.rs"
+],
+[
+"Recipe {} ungültig: {}",
+"recipes.rs"
+],
+[
+"Unbekanntes Seitenverhältnis: {}",
+"recipes.rs"
+],
+[
+"Variante {} nicht gefunden",
+"recipes.rs"
+],
+[
+"Die Variante „{}“ unterstützt den Modus „{}“ nicht.",
+"recipes.rs"
+],
+[
+"Kein Workflow für Modus {} / {}",
+"recipes.rs"
+],
+[
+"Auflösung {} nicht verfügbar",
+"recipes.rs"
+],
+[
+"Bitte einen Prompt eingeben.",
+"recipes.rs"
+],
+[
+"Eingabebild {} wurde nicht hochgeladen.",
+"recipes.rs"
+],
+[
+"Bitte ein Startbild auswählen.",
+"recipes.rs"
+],
+[
+"Bitte Erst- und Letztes-Bild auswählen.",
+"recipes.rs"
+],
+[
+"Workflow ist kein JSON-Objekt im API-Format.",
+"recipes.rs"
+],
+[
+"Workflow enthält keine Knoten.",
+"recipes.rs"
+],
+[
+"Knoten {} hat kein class_type-Feld (API-Format erwartet).",
+"recipes.rs"
+],
+[
+"Knoten {} ({}) hat kein inputs-Objekt.",
+"recipes.rs"
+],
+[
+"Knoten {} ({}): Eingabe „{}“ existiert nicht.",
+"recipes.rs"
+],
+[
+"Knoten {} ({}): Eingabe „{}“ verweist auf fehlenden Knoten {}.",
+"recipes.rs"
+],
+[
+"{}\\\\Filmwerk\\\\Modelle",
+"settings.rs"
+],
+[
+"C:\\\\Filmwerk\\\\Modelle",
+"settings.rs"
+]
+]

@@ -1,0 +1,146 @@
+Verbundene ComfyUI-Instanz läuft bereits.
+Keine Python-Umgebung (.venv) in der ComfyUI-Installation gefunden.
+ComfyUI konnte nicht gestartet werden: {}
+ComfyUI läuft.
+ComfyUI ist nach 4 Minuten nicht bereit geworden.
+ComfyUI antwortet nicht …
+ComfyUI ist nicht erreichbar.
+ComfyUI nicht erreichbar: {}
+ComfyUI antwortet mit HTTP {}: {}
+Ungültige Antwort von ComfyUI: {}
+Bilddatei nicht lesbar: {}
+Datei konnte nicht geladen werden: {}
+Datei konnte nicht geladen werden (HTTP {})
+Entfernen aus der Warteschlange fehlgeschlagen (HTTP {})
+Metadaten/Name enthält „{}“
+Keine eindeutigen Hinweise auf ein Basismodell gefunden.
+Datei nicht lesbar: {}
+Datei ist zu kurz für ein Safetensors-Format.
+Das ist keine gültige Safetensors-Datei (Header-Länge unplausibel).
+Header der Safetensors-Datei unvollständig.
+Header der Safetensors-Datei ist kein gültiges JSON.
+Ungültiger Safetensors-Header.
+Die Datei enthält keine Tensoren – kein LoRA. 
+GGUF-Array zu groß
+Datei zu kurz.
+Die Datei endet auf .gguf, hat aber keinen GGUF-Header.
+Unbekanntes Dateiformat (weder Safetensors noch GGUF): {}
+Unbekanntes Dateiformat. Unterstützt werden .safetensors und .gguf.
+Ungültiger Dateipfad
+Nur .safetensors- und .gguf-Dateien können importiert werden.
+Datei nicht gefunden: {}
+Im LoRA-Ordner liegt bereits eine Datei „{}“ mit anderer Größe. Sie wird nicht überschrieben – benenne deine Datei um und versuche es erneut.
+Nicht genug Speicherplatz im LoRA-Ordner für eine Kopie der Datei.
+Der Link muss auf eine .safetensors- oder .gguf-Datei zeigen (z. B. …/resolve/main/loras/mein-lora.safetensors).
+Dateiname/Repo enthält Hinweise auf das Basismodell.
+Civitai-Link nicht erkannt. Erwartet: https://civitai.com/models/<id>?modelVersionId=<id>
+Civitai nicht erreichbar: {}
+Dieses Civitai-Modell hat keine Versionen.
+Civitai antwortet mit HTTP {}.
+Diese Civitai-Version enthält keine Dateien.
+Civitai liefert keine Download-URL.
+Civitai nennt kein Basismodell.
+Link nicht erkannt. Unterstützt werden Links zu huggingface.co (…/resolve/main/<datei>.safetensors) und civitai.com (…/models/<id>?modelVersionId=<id>).
+Modell nicht gefunden
+Datei nicht im Rezept
+Variante nicht gefunden
+Diese Datei ist zugangsbeschränkt. Hinterlege in den Einstellungen einen Hugging-Face-Token und akzeptiere die Lizenz auf der Modellseite.
+Zugriff verweigert. Prüfe, ob du die Lizenz auf der Modellseite akzeptiert hast und der Token gültig ist.
+Server-Fehler HTTP {}
+Der Server unterstützt kein Fortsetzen von Downloads.
+Zieldatei nicht schreibbar: {}
+Zeitüberschreitung
+Zielordner nicht anlegbar: {}
+Am Zielort liegt bereits eine Datei „{}“ mit anderer Größe ({:.2} GB statt {:.2} GB). Sie wird nicht überschrieben und nicht gelöscht.
+Nicht genug Speicherplatz auf dem Ziellaufwerk: {:.1} GB frei, {:.1} GB werden benötigt. Wähle in den Einstellungen einen anderen Download-Ordner.
+Diese Datei ist zugangsbeschränkt (HTTP 403). Hinterlege in den Einstellungen einen Hugging-Face-Token und akzeptiere die Lizenz auf der Modellseite.
+Zugriff verweigert (HTTP 403). Prüfe, ob du die Lizenz auf der Modellseite akzeptiert hast und der Token gültig ist.
+Server antwortet mit HTTP {} für diese Datei.
+Server nicht erreichbar: {}
+Teildatei nicht lesbar: {}
+Prüfsumme stimmt nicht überein – die Datei ist beschädigt oder unvollständig (erwartet {}, erhalten {}). Der Download wurde verworfen; bitte erneut starten.
+Unvollständiger Download: {} von {} Bytes erhalten.
+Am Zielort ist inzwischen eine Datei mit gleichem Namen vorhanden. Sie wird nicht überschrieben.
+Datei konnte nicht an ihren Platz verschoben werden: {}
+Download fertig: {} ({} Bytes, Prüfsumme {})
+geprüft
+nicht verfügbar
+Das Modell braucht in dieser Einstellung mehr Speicher, als die Grafikkarte gerade bereitstellen kann.
+Wähle eine kleinere Variante (z. B. GGUF Q4/Q3), eine niedrigere Auflösung (480p) oder eine kürzere Dauer. Schließe außerdem andere Programme, die die Grafikkarte belegen (Browser mit Video-Wiedergabe, Spiele).
+ComfyUI kennt den Knotentyp „{}“ nicht. Meist fehlt ein Custom-Node-Paket.
+Öffne „Modelle“ → beim Modell steht ein Button „Custom Nodes installieren“. Danach startet ComfyUI neu und der Auftrag kann wiederholt werden.
+ComfyUI konnte eine benötigte Datei nicht finden: {}
+Öffne „Modelle“. Die Modellkarte zeigt genau an, welche Datei fehlt – lade sie mit einem Klick herunter und starte den Auftrag erneut.
+Grafikkarten-Fehler
+Die Grafikkarte hat einen Fehler gemeldet: {}
+Starte ComfyUI in den Einstellungen neu. Hilft das nicht, wähle eine kleinere Variante oder eine geringere Auflösung – manche Modelle sind sehr speicherhungrig.
+Fehler bei der Generierung
+Prüfe deine Eingaben (Prompt, Bild, Einstellungen) und versuche es erneut. Das vollständige Protokoll findest du eine Klick entfernt unter „Protokoll anzeigen“.
+Knoten „{}“ braucht die Datei {}, die ComfyUI nicht finden kann.
+Öffne „Modelle“: Dort steht bei der passenden Variante, welche Datei fehlt – lade sie herunter und starte den Auftrag erneut.
+Eingabe passt nicht zum Workflow
+Setze die Einstellung zurück oder wähle eine andere Option.
+Prüfe die Einstellungen (Auflösung, Dauer, Prompt) und versuche es erneut.
+ComfyUI kennt den Knotentyp „{}“ nicht.
+Installiere das passende Custom-Node-Paket über die Schaltfläche „Custom Nodes installieren“ auf der Modellseite.
+Ungültige Anfrage
+ComfyUI hat den Auftrag abgelehnt
+Prüfe deine Einstellungen und versuche es erneut.
+Bitte einen Namen für den Workflow angeben.
+Kein gültiges JSON: {}
+Der Workflow muss ein JSON-Objekt im API-Format sein ({ \"1\": { \"class_type\": …, \"inputs\": { … } } }).
+Das ist ein Workflow im Oberflächen-Format von ComfyUI. Bitte in ComfyUI über „Export (API)“ exportieren.
+Der Workflow enthält keine Knoten.
+Knoten {} hat nicht das API-Format (class_type/inputs fehlen).
+Aus einem ComfyUI-Workflow im API-Format importiert. Prompt, Seed, Breite/Höhe, Frames und Schritte werden automatisch an die erkannten Knoten gebunden.
+Importierter Workflow – Dateien und Custom Nodes verwaltest du selbst.
+{} konnte nicht gestartet werden: {}
+Ordner nicht anlegbar: {}
+Installiere ComfyUI nach {}
+Der Ordner {} existiert bereits und enthält kein ComfyUI. Bitte einen leeren oder neuen Ordner wählen.
+ComfyUI-Quellcode bereits vorhanden – überspringe Klonen.
+ComfyUI-Abhängigkeiten installieren
+Fehler: {}
+Fehler
+{} ist bereits installiert.
+{} auf Commit {} festlegen
+{} Abhängigkeiten installieren
+{} wurde installiert. ComfyUI muss neu gestartet werden, damit der Knoten verfügbar ist.
+Modell {} nicht gefunden
+Für diese Variante fehlen noch Dateien: {}. Öffne „Modelle“ und lade sie herunter.
+ComfyUI läuft nicht. Starte die Engine in den Einstellungen oder warte einen Moment.
+Der Knoten „{}“ fehlt in ComfyUI. Installiere das Custom-Node-Paket auf der Modellseite.
+Wartet in der Warteschlange
+Ausgabedatei {} konnte nicht geholt werden: {}
+ComfyUI hat den Auftrag abgeschlossen, aber keine Datei zurückgeliefert.
+Öffne das Protokoll und prüfe, ob der Speichern-Knoten im Workflow vorhanden ist.
+Unbekannter Fehler
+Engine nicht erreichbar während Auftrag: {}
+Modell wird geladen …
+Auftrag nicht gefunden
+Dieser Auftrag ist bereits abgeschlossen.
+In {} liegt keine ComfyUI-Installation (main.py fehlt).
+Ordner {} nicht anlegbar: {}
+Bilddaten ungültig: {}
+Die Quelldatei existiert nicht mehr.
+Eine Installation läuft bereits.
+Nur importierte Workflows können gelöscht werden.
+Filmwerk konnte nicht gestartet werden
+Recipe {} ungültig: {}
+Unbekanntes Seitenverhältnis: {}
+Variante {} nicht gefunden
+Die Variante „{}“ unterstützt den Modus „{}“ nicht.
+Kein Workflow für Modus {} / {}
+Auflösung {} nicht verfügbar
+Bitte einen Prompt eingeben.
+Eingabebild {} wurde nicht hochgeladen.
+Bitte ein Startbild auswählen.
+Bitte Erst- und Letztes-Bild auswählen.
+Workflow ist kein JSON-Objekt im API-Format.
+Workflow enthält keine Knoten.
+Knoten {} hat kein class_type-Feld (API-Format erwartet).
+Knoten {} ({}) hat kein inputs-Objekt.
+Knoten {} ({}): Eingabe „{}“ existiert nicht.
+Knoten {} ({}): Eingabe „{}“ verweist auf fehlenden Knoten {}.
+{}\\Filmwerk\\Modelle
+C:\\Filmwerk\\Modelle

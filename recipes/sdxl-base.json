@@ -1,0 +1,256 @@
+{
+ "id": "sdxl-base",
+ "kind": "image",
+ "name": "SDXL Base 1.0",
+ "tagline": "Der Klassiker: 6,5 GB, Negativ-Prompt, läuft auf jeder Karte",
+ "description": "Stability AIs SDXL Base 1.0 als klassisches Checkpoint-Modell: 25 Schritte, CFG 7, mit Negativ-Prompt. Nur 6,5 GB groß und damit auch auf schwächeren Karten schnell. Ideal für alle, die unzählige SDXL-LoRAs aus der Community nutzen wollen.",
+ "license": {
+  "name": "CreativeML OpenRAIL++-M",
+  "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+  "gated": false,
+  "note": "Offene Lizenz mit Nutzungsbedingungen (OpenRAIL++)."
+ },
+ "modes": [
+  "t2i"
+ ],
+ "supports": [],
+ "fps": 24,
+ "frame_rule": "ltx",
+ "duration": {
+  "min": 1,
+  "max": 1,
+  "default": 1
+ },
+ "resolution": {
+  "default": "1.0",
+  "aspects": [
+   "1:1",
+   "16:9",
+   "9:16",
+   "4:3",
+   "3:4"
+  ],
+  "resolutions": [
+   {
+    "id": "1.0",
+    "label": "Standard (1 MP)",
+    "megapixels": 1.05
+   }
+  ]
+ },
+ "defaults": {
+  "aspect": "1:1",
+  "resolution": "1.0",
+  "duration": 1,
+  "steps": 25,
+  "seed": -1,
+  "loras": []
+ },
+ "min_comfyui": "0.50.0",
+ "custom_nodes": [],
+ "files": {
+  "sdxl_checkpoint": {
+   "title": "Checkpoint SDXL Base 1.0",
+   "kind": "checkpoint",
+   "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors",
+   "size": 6938078334,
+   "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+   "folder": "checkpoints",
+   "filename": "sd_xl_base_1.0.safetensors"
+  }
+ },
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Standard",
+   "quality": 2,
+   "min_vram_gb": 8,
+   "min_ram_gb": 16,
+   "workflow_key": "safetensors",
+   "note": "Läuft ab 8 GB VRAM.",
+   "roles": {
+    "sdxl_checkpoint": "checkpoint"
+   }
+  }
+ ],
+ "workflows": {
+  "t2i": {
+   "safetensors": {
+    "ckpt": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+     }
+    },
+    "lora_1": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "ckpt",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "lora_2": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "lora_1",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "lora_3": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "lora_2",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "pos": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "clip": [
+       "ckpt",
+       1
+      ],
+      "text": ""
+     }
+    },
+    "neg": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "clip": [
+       "ckpt",
+       1
+      ],
+      "text": "color, colored, lowres, blurry, out of focus, deformed, bad anatomy, extra limbs, mutated, watermark, text, logo, signature"
+     }
+    },
+    "latent": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "ks": {
+     "class_type": "KSampler",
+     "inputs": {
+      "model": [
+       "lora_3",
+       0
+      ],
+      "positive": [
+       "pos",
+       0
+      ],
+      "negative": [
+       "neg",
+       0
+      ],
+      "latent_image": [
+       "latent",
+       0
+      ],
+      "seed": 0,
+      "steps": 25,
+      "cfg": 7,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0
+     }
+    },
+    "dec": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "ks",
+       0
+      ],
+      "vae": [
+       "ckpt",
+       2
+      ]
+     }
+    },
+    "save": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "images": [
+       "dec",
+       0
+      ],
+      "filename_prefix": "Higgscraft/SDXL"
+     }
+    }
+   },
+   "bindings": {
+    "prompt": [
+     {
+      "node": "pos",
+      "input": "text"
+     }
+    ],
+    "negative": [
+     {
+      "node": "neg",
+      "input": "text"
+     }
+    ],
+    "seed": [
+     {
+      "node": "ks",
+      "input": "seed"
+     }
+    ],
+    "steps": [
+     {
+      "node": "ks",
+      "input": "steps"
+     }
+    ],
+    "width": [
+     {
+      "node": "latent",
+      "input": "width"
+     }
+    ],
+    "height": [
+     {
+      "node": "latent",
+      "input": "height"
+     }
+    ],
+    "count": [
+     {
+      "node": "latent",
+      "input": "batch_size"
+     }
+    ],
+    "lora_slots": [
+     "lora_1",
+     "lora_2",
+     "lora_3"
+    ],
+    "lora_chain_source": [
+     "ckpt",
+     0
+    ],
+    "lora_chain_consumer": {
+     "node": "ks",
+     "input": "model"
+    }
+   }
+  }
+ }
+}

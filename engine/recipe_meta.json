@@ -1,0 +1,185 @@
+{
+ "ltx-2.5-distilled": {
+  "recipe": {
+   "name": "LTX 2.5 (Destilliert)",
+   "tagline": "Schnell, leichtgewichtig, mit Ton",
+   "description": "Lightricks' LTX 2.5 im destillierten 22B-Modus: wenige Schritte, zwei Stufen (halbe Auflösung, latenter x2-Upscaler, Verfeinerung) und synchroner Ton. Gut für schnelle Entwürfe und lange Clips.",
+   "license.note": "Zugriff auf Hugging Face beantragen und Token in den Einstellungen hinterlegen."
+  },
+  "variants": {
+   "int8.label": "INT8",
+   "int8.note": "Empfohlen ab 12 GB VRAM und 28 GB RAM (lädt dynamisch nach).",
+   "gguf-q4.label": "GGUF Q4",
+   "gguf-q4.note": "Kompakt für 10–12 GB VRAM.",
+   "gguf-q3.label": "GGUF Q3",
+   "gguf-q3.note": "Für 8–10 GB VRAM.",
+   "bf16.label": "BF16",
+   "bf16.note": "Volle Präzision für Workstations."
+  },
+  "files": {
+   "ltx_unet_int8.title": "Diffusionsmodell (INT8)",
+   "ltx_unet_gguf_q4.title": "Diffusionsmodell (GGUF Q4_K_M)",
+   "ltx_unet_gguf_q3.title": "Diffusionsmodell (GGUF UD-Q3_K_XL)",
+   "ltx_unet_bf16.title": "Diffusionsmodell (BF16)",
+   "ltx_te_int8.title": "Text-Encoder Gemma 4 12B (INT8)",
+   "ltx_te_bf16.title": "Text-Encoder Gemma 4 12B (BF16)",
+   "ltx_vae_video.title": "Video-VAE",
+   "ltx_vae_audio.title": "Audio-VAE",
+   "ltx_upscaler.title": "Latenter Upscaler x2"
+  },
+  "nodes": {
+   "0.title": "GGUF-Loader (city96)",
+   "0.name": "ComfyUI-GGUF",
+   "0.note": "Ermöglicht die GGUF-Varianten (UnetLoaderGGUF)."
+  }
+ },
+ "minimax-h3": {
+  "recipe": {
+   "name": "MiniMax H3",
+   "tagline": "Bild + Ton, 4–15 Sekunden",
+   "description": "MiniMax H3 erzeugt Video und Stereo-Ton in einem Durchgang. FL2VA für Text, Startbild und Erst-/Letztes-Bild; Ref2VA für Referenzbilder, -videos und -audio."
+  },
+  "variants": {
+   "fl2va-int8.label": "FL2VA INT8",
+   "fl2va-int8.note": "Text, Startbild, Erst-/Letztes-Bild. Empfohlen ab 12 GB VRAM und 28 GB RAM.",
+   "fl2va-gguf-q4.label": "FL2VA GGUF Q4",
+   "fl2va-gguf-q4.note": "Kompakt für 8–12 GB VRAM.",
+   "ref2va-int8.label": "Ref2VA INT8",
+   "ref2va-int8.note": "Referenzen (Bilder, Videos, Audio).",
+   "ref2va-gguf-q4.label": "Ref2VA GGUF Q4",
+   "ref2va-gguf-q4.note": "Referenzen, kompakt.",
+   "fl2va-bf16.label": "FL2VA BF16",
+   "fl2va-bf16.note": "Volle Präzision für Workstations."
+  },
+  "files": {
+   "h3_unet_fl2va_int8.title": "Diffusionsmodell FL2VA (INT8)",
+   "h3_unet_fl2va_gguf_q4.title": "Diffusionsmodell FL2VA (GGUF Q4_K)",
+   "h3_unet_fl2va_bf16.title": "Diffusionsmodell FL2VA (BF16)",
+   "h3_unet_ref2va_int8.title": "Diffusionsmodell Ref2VA (INT8)",
+   "h3_unet_ref2va_gguf_q4.title": "Diffusionsmodell Ref2VA (GGUF Q4_K)",
+   "h3_te_nvfp4.title": "Text-Encoder Qwen3-VL 32B (NVFP4 AWQ)",
+   "h3_vae_video_int8.title": "Video-VAE (INT8)",
+   "h3_vae_audio.title": "Audio-VAE",
+   "h3_turbo_8step.title": "Turbo-LoRA (8 Schritte, optional)"
+  },
+  "nodes": {
+   "0.title": "GGUF-Loader (city96)",
+   "0.name": "ComfyUI-GGUF",
+   "0.note": "Ermöglicht die GGUF-Varianten (UnetLoaderGGUF)."
+  }
+ },
+ "pika-h3-flex": {
+  "recipe": {
+   "name": "Pika H3 Flex",
+   "tagline": "Stilisierte Bewegung auf H3-Basis",
+   "description": "Pika H3 Flex ist ein LoRA-Adapter auf dem MiniMax-H3-FL2VA-Grundmodell. Er übernimmt Text, Startbild sowie Erst-/Letztes-Bild und tastet mit LCM in 6 Schritten ab. Die Basisdateien werden mit MiniMax H3 geteilt."
+  },
+  "variants": {
+   "fl2va-int8.label": "FL2VA INT8 + Pika LoRA",
+   "fl2va-int8.note": "Empfohlen ab 12 GB VRAM und 28 GB RAM.",
+   "fl2va-gguf-q4.label": "FL2VA GGUF Q4 + Pika LoRA",
+   "fl2va-gguf-q4.note": "Kompakt für 8–12 GB VRAM."
+  },
+  "files": {
+   "pika_lora_fl2va.title": "Pika H3 Flex LoRA (FL2VA)",
+   "h3_unet_fl2va_int8.title": "Diffusionsmodell FL2VA (INT8)",
+   "h3_unet_fl2va_gguf_q4.title": "Diffusionsmodell FL2VA (GGUF Q4_K)",
+   "h3_te_nvfp4.title": "Text-Encoder Qwen3-VL 32B (NVFP4 AWQ)",
+   "h3_vae_video_int8.title": "Video-VAE (INT8)",
+   "h3_vae_audio.title": "Audio-VAE"
+  },
+  "nodes": {
+   "0.title": "GGUF-Loader (city96)",
+   "0.name": "ComfyUI-GGUF",
+   "0.note": "Ermöglicht die GGUF-Varianten (UnetLoaderGGUF)."
+  }
+ },
+ "z-image-turbo": {
+  "recipe": {
+   "name": "Z-Image Turbo",
+   "tagline": "Blitzschnelle Bilder in 8 Schritten, passt auf 12 GB",
+   "description": "Tongyi-MAIs offenes 6B-Bildmodell, destilliert für 8 Schritte ohne CFG. Läuft in INT8 auf 12 GB VRAM, versteht Deutsch und Englisch, auch Text im Bild. Ihr könnt tippen (Text zu Bild), ein Bild vorgeben (Bild zu Bild), Bereiche mit dem Pinsel neu malen (Inpainting) oder ein Bild 1,5-fach verfeinern (Hochskalieren).",
+   "license.note": "Frei nutzbar, auch kommerziell."
+  },
+  "variants": {
+   "int8.label": "INT8",
+   "int8.note": "Empfohlen ab 12 GB VRAM und 32 GB RAM."
+  },
+  "files": {
+   "zimg_unet_int8.title": "Diffusionsmodell Z-Image-Turbo (INT8)",
+   "zimg_te_qwen3.title": "Text-Encoder Qwen3-4B (FP8)",
+   "zimg_vae_ae.title": "VAE (FLUX ae)"
+  },
+  "nodes": {}
+ },
+ "flux2-klein": {
+  "recipe": {
+   "name": "FLUX.2 Klein 4B",
+   "tagline": "Black Forests offenes FLUX.2 in 4 Schritten, 7,2 GB",
+   "description": "FLUX.2 Klein 4B von Black Forest Labs, die destillierte Variante für 4 Schritte ohne CFG. Stark bei Fotorealismus, Text im Bild und Deutsch wie Englisch. Ihr könnt tippen (Text zu Bild) oder ein Bild vorgeben und per Beschreibung verändern (Bild zu Bild).",
+   "license.note": "Frei nutzbar, auch kommerziell (Apache-2.0)."
+  },
+  "variants": {
+   "standard.label": "Standard",
+   "standard.note": "Empfohlen ab 12 GB VRAM und 32 GB RAM."
+  },
+  "files": {
+   "flux2_unet.title": "Diffusionsmodell FLUX.2 Klein 4B (destilliert)",
+   "flux2_te_qwen3.title": "Text-Encoder Qwen3-4B",
+   "flux2_vae.title": "VAE (FLUX.2)"
+  },
+  "nodes": {}
+ },
+ "flux2-klein-base": {
+  "recipe": {
+   "name": "FLUX.2 Klein 4B Basis",
+   "tagline": "Unverfälschte Basis mit Negativ-Prompt, 20 Schritte",
+   "description": "Die Basis-Version von FLUX.2 Klein 4B ohne Destillation: 20 Schritte, CFG 5 und ein echter Negativ-Prompt. Etwas langsamer als die Schnell-Variante, dafür genauer steuerbar. Text zu Bild und Bild zu Bild werden unterstützt.",
+   "license.note": "Frei nutzbar, auch kommerziell (Apache-2.0)."
+  },
+  "variants": {
+   "standard.label": "Standard",
+   "standard.note": "Empfohlen ab 12 GB VRAM und 32 GB RAM."
+  },
+  "files": {
+   "flux2_unet.title": "Diffusionsmodell FLUX.2 Klein 4B",
+   "flux2_te_qwen3.title": "Text-Encoder Qwen3-4B",
+   "flux2_vae.title": "VAE (FLUX.2)"
+  },
+  "nodes": {}
+ },
+ "krea-2-turbo": {
+  "recipe": {
+   "name": "Krea 2 Turbo",
+   "tagline": "Krea 2 Turbo in 8 Schritten, eigenwilliger Look, viel RAM nötig",
+   "description": "Krea 2 Turbo ist ein destilliertes Text-zu-Bild-Modell mit sehr eigenständigem, künstlerischem Look. 8 Schritte, CFG 1, Eulersampler. Das Modell ist 12,6 GB groß und passt nicht komplett in 12 GB VRAM, es wird also in den Arbeitsspeicher ausgelagert.",
+   "license.note": "Community-Lizenz von Krea – eigene Bedingungen für kommerzielle Nutzung beachten."
+  },
+  "variants": {
+   "int8.label": "INT8",
+   "int8.note": "Das Modell ist 12,6 GB groß: läuft auf 12 GB VRAM nur mit Auslagerung in den RAM (32 GB RAM nötig)."
+  },
+  "files": {
+   "krea2_unet_int8.title": "Diffusionsmodell Krea 2 Turbo (INT8, 12,6 GB)",
+   "krea2_te_qwen3vl.title": "Text-Encoder Qwen3-VL 4B (FP8)",
+   "krea2_vae.title": "VAE (Qwen-Image)"
+  },
+  "nodes": {}
+ },
+ "sdxl-base": {
+  "recipe": {
+   "name": "SDXL Base 1.0",
+   "tagline": "Der Klassiker: 6,5 GB, Negativ-Prompt, läuft auf jeder Karte",
+   "description": "Stability AIs SDXL Base 1.0 als klassisches Checkpoint-Modell: 25 Schritte, CFG 7, mit Negativ-Prompt. Nur 6,5 GB groß und damit auch auf schwächeren Karten schnell. Ideal für alle, die unzählige SDXL-LoRAs aus der Community nutzen wollen.",
+   "license.note": "Offene Lizenz mit Nutzungsbedingungen (OpenRAIL++)."
+  },
+  "variants": {
+   "standard.label": "Standard",
+   "standard.note": "Läuft ab 8 GB VRAM."
+  },
+  "files": {
+   "sdxl_checkpoint.title": "Checkpoint SDXL Base 1.0"
+  },
+  "nodes": {}
+ }
+}

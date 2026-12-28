@@ -1,0 +1,618 @@
+{
+ "id": "flux2-klein",
+ "kind": "image",
+ "name": "FLUX.2 Klein 4B",
+ "tagline": "Black Forests offenes FLUX.2 in 4 Schritten, 7,2 GB",
+ "description": "FLUX.2 Klein 4B von Black Forest Labs, die destillierte Variante für 4 Schritte ohne CFG. Stark bei Fotorealismus, Text im Bild und Deutsch wie Englisch. Ihr könnt tippen (Text zu Bild) oder ein Bild vorgeben und per Beschreibung verändern (Bild zu Bild).",
+ "license": {
+  "name": "Apache-2.0",
+  "url": "https://huggingface.co/Comfy-Org/flux2-klein",
+  "gated": false,
+  "note": "Frei nutzbar, auch kommerziell (Apache-2.0)."
+ },
+ "modes": [
+  "t2i",
+  "i2i"
+ ],
+ "supports": [
+  "i2i"
+ ],
+ "fps": 24,
+ "frame_rule": "ltx",
+ "duration": {
+  "min": 1,
+  "max": 1,
+  "default": 1
+ },
+ "resolution": {
+  "default": "1.0",
+  "aspects": [
+   "1:1",
+   "16:9",
+   "9:16",
+   "4:3",
+   "3:4"
+  ],
+  "resolutions": [
+   {
+    "id": "1.0",
+    "label": "Standard (1 MP)",
+    "megapixels": 1.05
+   },
+   {
+    "id": "1.5",
+    "label": "Groß (1,5 MP)",
+    "megapixels": 1.48
+   }
+  ]
+ },
+ "defaults": {
+  "aspect": "1:1",
+  "resolution": "1.0",
+  "duration": 1,
+  "steps": 4,
+  "seed": -1,
+  "loras": []
+ },
+ "min_comfyui": "0.50.0",
+ "custom_nodes": [],
+ "files": {
+  "flux2_unet": {
+   "title": "Diffusionsmodell FLUX.2 Klein 4B (destilliert)",
+   "kind": "diffusion",
+   "url": "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors",
+   "size": 7751105712,
+   "sha256": "ec3d4e733a771f61c052fb4856c48b336c55eaf2c65487c2a1faeb9bbda7a343",
+   "folder": "diffusion_models",
+   "filename": "flux-2-klein-4b.safetensors"
+  },
+  "flux2_te_qwen3": {
+   "title": "Text-Encoder Qwen3-4B",
+   "kind": "text_encoder",
+   "url": "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+   "size": 8044982048,
+   "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
+   "folder": "text_encoders",
+   "filename": "qwen_3_4b.safetensors"
+  },
+  "flux2_vae": {
+   "title": "VAE (FLUX.2)",
+   "kind": "vae",
+   "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+   "size": 336213556,
+   "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+   "folder": "vae",
+   "filename": "flux2-vae.safetensors"
+  }
+ },
+ "variants": [
+  {
+   "id": "standard",
+   "label": "Standard",
+   "quality": 3,
+   "min_vram_gb": 12,
+   "min_ram_gb": 32,
+   "workflow_key": "safetensors",
+   "note": "Empfohlen ab 12 GB VRAM und 32 GB RAM.",
+   "roles": {
+    "flux2_unet": "diffusion",
+    "flux2_te_qwen3": "text_encoder",
+    "flux2_vae": "vae"
+   }
+  }
+ ],
+ "workflows": {
+  "t2i": {
+   "safetensors": {
+    "unet": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "flux-2-klein-4b.safetensors",
+      "weight_dtype": "default"
+     }
+    },
+    "te": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+     }
+    },
+    "vae": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+     }
+    },
+    "lora_1": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "unet",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "lora_2": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "lora_1",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "lora_3": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "lora_2",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "pos": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "clip": [
+       "te",
+       0
+      ],
+      "text": ""
+     }
+    },
+    "neg": {
+     "class_type": "ConditioningZeroOut",
+     "inputs": {
+      "conditioning": [
+       "pos",
+       0
+      ]
+     }
+    },
+    "guider": {
+     "class_type": "CFGGuider",
+     "inputs": {
+      "model": [
+       "lora_3",
+       0
+      ],
+      "positive": [
+       "pos",
+       0
+      ],
+      "negative": [
+       "neg",
+       0
+      ],
+      "cfg": 1
+     }
+    },
+    "smp": {
+     "class_type": "KSamplerSelect",
+     "inputs": {
+      "sampler_name": "euler"
+     }
+    },
+    "sched": {
+     "class_type": "Flux2Scheduler",
+     "inputs": {
+      "steps": 4,
+      "width": 1024,
+      "height": 1024
+     }
+    },
+    "noise": {
+     "class_type": "RandomNoise",
+     "inputs": {
+      "noise_seed": 0
+     }
+    },
+    "latent": {
+     "class_type": "EmptyFlux2LatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "sca": {
+     "class_type": "SamplerCustomAdvanced",
+     "inputs": {
+      "noise": [
+       "noise",
+       0
+      ],
+      "guider": [
+       "guider",
+       0
+      ],
+      "sampler": [
+       "smp",
+       0
+      ],
+      "sigmas": [
+       "sched",
+       0
+      ],
+      "latent_image": [
+       "latent",
+       0
+      ]
+     }
+    },
+    "dec": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "sca",
+       0
+      ],
+      "vae": [
+       "vae",
+       0
+      ]
+     }
+    },
+    "save": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "images": [
+       "dec",
+       0
+      ],
+      "filename_prefix": "Higgscraft/Flux2Klein"
+     }
+    }
+   },
+   "bindings": {
+    "prompt": [
+     {
+      "node": "pos",
+      "input": "text"
+     }
+    ],
+    "seed": [
+     {
+      "node": "noise",
+      "input": "noise_seed"
+     }
+    ],
+    "steps": [
+     {
+      "node": "sched",
+      "input": "steps"
+     }
+    ],
+    "width": [
+     {
+      "node": "latent",
+      "input": "width"
+     },
+     {
+      "node": "sched",
+      "input": "width"
+     }
+    ],
+    "height": [
+     {
+      "node": "latent",
+      "input": "height"
+     },
+     {
+      "node": "sched",
+      "input": "height"
+     }
+    ],
+    "count": [
+     {
+      "node": "latent",
+      "input": "batch_size"
+     }
+    ],
+    "lora_slots": [
+     "lora_1",
+     "lora_2",
+     "lora_3"
+    ],
+    "lora_chain_source": [
+     "unet",
+     0
+    ],
+    "lora_chain_consumer": {
+     "node": "guider",
+     "input": "model"
+    }
+   }
+  },
+  "i2i": {
+   "safetensors": {
+    "unet": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "flux-2-klein-4b.safetensors",
+      "weight_dtype": "default"
+     }
+    },
+    "te": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+     }
+    },
+    "vae": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+     }
+    },
+    "lora_1": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "unet",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "lora_2": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "lora_1",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "lora_3": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "model": [
+       "lora_2",
+       0
+      ],
+      "lora_name": "",
+      "strength_model": 1.0
+     }
+    },
+    "src": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "scale": {
+     "class_type": "ImageScaleToTotalPixels",
+     "inputs": {
+      "image": [
+       "src",
+       0
+      ],
+      "upscale_method": "nearest-exact",
+      "megapixels": 1,
+      "resolution_steps": 1
+     }
+    },
+    "enc": {
+     "class_type": "VAEEncode",
+     "inputs": {
+      "pixels": [
+       "scale",
+       0
+      ],
+      "vae": [
+       "vae",
+       0
+      ]
+     }
+    },
+    "gis": {
+     "class_type": "GetImageSize",
+     "inputs": {
+      "image": [
+       "scale",
+       0
+      ]
+     }
+    },
+    "pos": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "clip": [
+       "te",
+       0
+      ],
+      "text": ""
+     }
+    },
+    "neg": {
+     "class_type": "ConditioningZeroOut",
+     "inputs": {
+      "conditioning": [
+       "pos",
+       0
+      ]
+     }
+    },
+    "posr": {
+     "class_type": "ReferenceLatent",
+     "inputs": {
+      "conditioning": [
+       "pos",
+       0
+      ],
+      "latent": [
+       "enc",
+       0
+      ]
+     }
+    },
+    "negr": {
+     "class_type": "ReferenceLatent",
+     "inputs": {
+      "conditioning": [
+       "neg",
+       0
+      ],
+      "latent": [
+       "enc",
+       0
+      ]
+     }
+    },
+    "guider": {
+     "class_type": "CFGGuider",
+     "inputs": {
+      "model": [
+       "lora_3",
+       0
+      ],
+      "positive": [
+       "posr",
+       0
+      ],
+      "negative": [
+       "negr",
+       0
+      ],
+      "cfg": 1
+     }
+    },
+    "smp": {
+     "class_type": "KSamplerSelect",
+     "inputs": {
+      "sampler_name": "euler"
+     }
+    },
+    "sched": {
+     "class_type": "Flux2Scheduler",
+     "inputs": {
+      "steps": 4,
+      "width": 1024,
+      "height": 1024
+     }
+    },
+    "noise": {
+     "class_type": "RandomNoise",
+     "inputs": {
+      "noise_seed": 0
+     }
+    },
+    "latent": {
+     "class_type": "EmptyFlux2LatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "sca": {
+     "class_type": "SamplerCustomAdvanced",
+     "inputs": {
+      "noise": [
+       "noise",
+       0
+      ],
+      "guider": [
+       "guider",
+       0
+      ],
+      "sampler": [
+       "smp",
+       0
+      ],
+      "sigmas": [
+       "sched",
+       0
+      ],
+      "latent_image": [
+       "latent",
+       0
+      ]
+     }
+    },
+    "dec": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "sca",
+       0
+      ],
+      "vae": [
+       "vae",
+       0
+      ]
+     }
+    },
+    "save": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "images": [
+       "dec",
+       0
+      ],
+      "filename_prefix": "Higgscraft/Flux2Klein_edit"
+     }
+    }
+   },
+   "bindings": {
+    "prompt": [
+     {
+      "node": "pos",
+      "input": "text"
+     }
+    ],
+    "image": [
+     {
+      "node": "src",
+      "input": "image"
+     }
+    ],
+    "seed": [
+     {
+      "node": "noise",
+      "input": "noise_seed"
+     }
+    ],
+    "steps": [
+     {
+      "node": "sched",
+      "input": "steps"
+     }
+    ],
+    "count": [
+     {
+      "node": "latent",
+      "input": "batch_size"
+     }
+    ],
+    "lora_slots": [
+     "lora_1",
+     "lora_2",
+     "lora_3"
+    ],
+    "lora_chain_source": [
+     "unet",
+     0
+    ],
+    "lora_chain_consumer": {
+     "node": "guider",
+     "input": "model"
+    }
+   }
+  }
+ }
+}
